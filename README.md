@@ -89,6 +89,29 @@ Laboratório dedicado ao aprendizado de Terraform e à organização de configur
 
 > O escopo e os recursos efetivamente implementados devem ser consultados na documentação específica desse laboratório.
 
+### 4. Docker + Vagrant + Ansible + Testinfra
+
+**Foco:** automação de configuração de infraestrutura e validação de estado.
+
+Laboratório que separa os papéis de Control Node (container com Ansible) e Managed Node (VM Ubuntu provisionada pelo Vagrant), com provisionamento via SSH e validação automatizada com Testinfra.
+
+**Práticas trabalhadas:**
+- Construção de imagem Docker com ferramentas de automação.
+- Provisionamento de máquina virtual com Vagrant e encaminhamento de portas.
+- Autenticação SSH por chave privada entre container e VM.
+- Inventário Ansible com as variáveis oficiais de conexão.
+- Playbook declarativo para pacotes, serviço e conteúdo web.
+- Testes de infraestrutura com Testinfra e Pytest.
+- Registro da execução e documentação de decisões técnicas.
+
+**Tecnologias:** Docker, Vagrant, VirtualBox, Ansible, Testinfra, Pytest e Git.
+
+📂 [Acessar a atividade](./test-infra_lab/)
+
+📄 [Consultar a documentação da atividade](./test-infra_lab/README.md)
+
+🧾 [Consultar o registro de execução](./test-infra_lab/docs/evidencias/registro-execucao.txt)
+
 ---
 
 ## 🛠️ Tecnologias e ferramentas
@@ -102,6 +125,10 @@ Laboratório dedicado ao aprendizado de Terraform e à organização de configur
 | Node.js | Aplicações utilizadas nos exercícios práticos |
 | Terraform | Estudo de infraestrutura como código |
 | YAML | Configuração de workflows e serviços |
+| Vagrant | Provisionamento de máquinas virtuais locais |
+| VirtualBox | Hipervisor das VMs do laboratório |
+| Ansible | Automação de configuração de infraestrutura |
+| Pytest e Testinfra | Testes automatizados de infraestrutura |
 
 ## 🔐 Princípios técnicos
 
@@ -138,6 +165,16 @@ devops-engineering-lab/
 │       ├── app/
 │       ├── docs/
 │       └── README.md
+├── test-infra_lab/
+│   ├── tests/
+│   │   └── test_web.py
+│   ├── docs/
+│   │   └── evidencias/
+│   ├── Dockerfile
+│   ├── Vagrantfile
+│   ├── inventory.ini
+│   ├── playbook.yaml
+│   └── README.md
 ├── terraform/
 └── README.md
 ```
