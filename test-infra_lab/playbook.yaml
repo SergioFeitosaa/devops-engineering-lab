@@ -1,0 +1,46 @@
+---
+- name: Provisionar servidor web Apache na VM (Managed Node)
+  hosts: web
+  become: true
+
+  tasks:
+    - name: 1 - Atualizar o cache de pacotes
+      ansible.builtin.apt:
+        update_cache: true
+
+    - name: 2 - Atualizar os pacotes instalados
+      ansible.builtin.apt:
+        upgrade: safe
+
+    - name: 3 - Instalar o Apache
+      ansible.builtin.apt:
+        name: apache2
+        state: present
+
+    - name: 4 - Iniciar e habilitar o Apache no boot
+      ansible.builtin.service:
+        name: apache2
+        state: started
+        enabled: true
+
+    - name: 5 - Publicar a pagina HTML
+      ansible.builtin.copy:
+        dest: /var/www/html/index.html
+        owner: www-data
+        group: www-data
+        mode: "0644"
+        content: |
+          <!DOCTYPE html>
+          <html lang="pt-BR">
+          <head>
+            <meta charset="utf-8">
+            <title>DevOps Lab - Apache via Ansible</title>
+          </head>
+          <body>
+            <h1>Servidor web provisionado com Ansible</h1>
+            <p>VM: {{ ansible_hostname }}</p>
+            <p>Sistema: {{ ansible_distribution }} {{ ansible_distribution_version }}</p>
+            <p>IP: {{ ansible_default_ipv4.address }}</p>
+            <p>Gerenciado pelo container (Control Node) via SSH.</p>
+          </body>
+          </html>
