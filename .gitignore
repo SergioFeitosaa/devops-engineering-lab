@@ -1,2 +1,7 @@
-
+# Pastas temporárias do Vagrant (contêm chave privada SSH)
 cloud-init/.vagrant/
+test-infra_lab/.vagrant/
+
+# Caches gerados pela execução dos testes
+test-infra_lab/.pytest_cache/
+test-infra_lab/tests/__pycache__/
