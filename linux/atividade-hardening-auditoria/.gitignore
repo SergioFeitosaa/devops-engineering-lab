@@ -1,0 +1,7 @@
+# Estado local do Vagrant (contém chave privada SSH gerada)
+.vagrant/
+
+# Arquivos temporários do host
+*.log
+Thumbs.db
+.DS_Store
