@@ -1,0 +1,10 @@
+# --- Segredos: chave privada e certificados ---
+# A chave privada NUNCA deve ir para o Git. O certificado também fica fora,
+# e o README explica como gerar os dois novamente.
+certs/*
+!certs/.gitkeep
+
+# --- Logs e lixo de sistema ---
+*.log
+Thumbs.db
+.DS_Store
